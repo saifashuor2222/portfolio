@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saif Ashour | SOC Analyst Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --bg-dark: #020617;
+            --bg-card: #0f172a;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #0ea5e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(2, 6, 23, 0.8);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 120px 20px;
+            background: radial-gradient(circle at top right, #1e293b, #020617);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1100px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+
+        .hero img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Trendy shape */
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #fff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h2 {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2.section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2.section-title::after {
+            content: "";
+            height: 1px;
+            background: rgba(56, 189, 248, 0.3);
+            flex-grow: 1;
+        }
+
+        /* Cards & Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Skills List */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        ul li::before {
+            content: "▹";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .contact-item:hover {
+            background: #1e293b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2rem; }
+            nav { gap: 1rem; padding: 1rem; }
+            nav a { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<header>
+    <div class="hero">
+        <img src="profile.jpg" alt="Saif Ashour">
+        <div class="hero-text">
+            <h1>Saif Mohamed Ashour</h1>
+            <h2><span style="color: #94a3b8;">></span> SOC Analyst</h2>
+            <p style="color: #94a3b8; font-size: 1.1rem;">Specializing in threat detection, SIEM monitoring, and incident response. Building secure digital environments through continuous monitoring and analysis.</p>
+            <a class="button" href="#contact">
+                <i class="fas fa-paper-plane"></i> Contact Me
+            </a>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+        <p>
+            Motivated SOC Analyst with a strong foundation in cybersecurity operations. 
+            Focused on <strong>SIEM monitoring</strong>, <strong>log analysis</strong>, and <strong>threat detection</strong>. 
+            I bridge the gap between complex network data and actionable security insights.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Technical Expertise</h2>
+    <div class="grid">
+        <div class="card">
+            <h3><i class="fas fa-network-wired"></i> Networking</h3>
+            <ul>
+                <li>CCNA Fundamentals</li>
+                <li>Network Security & Protocols</li>
+                <li>Wireless Security Auditing</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-shield-halved"></i> Security Tools</h3>
+            <ul>
+                <li>SIEM (Splunk/ELK) Basics</li>
+                <li>IDS / IPS Configuration</li>
+                <li>SOPHOS Endpoint Protection</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-user-secret"></i> Cybersecurity</h3>
+            <ul>
+                <li>Ethical Hacking & VAPT</li>
+                <li>Penetration Testing</li>
+                <li>C++ for Security Applications</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Security Labs & Projects</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Brute Force Detection</h3>
+            <p><small>TOOL: SIEM LAB</small></p>
+            <ul>
+                <li>Analyzed 100+ failed login events</li>
+                <li>Created correlation rules for detection</li>
+                <li>Identified malicious IP patterns</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Phishing Analysis</h3>
+            <p><small>TOOL: ANY.RUN / MXTOOLBOX</small></p>
+            <ul>
+                <li>Extracted IOCs from headers</li>
+                <li>Analyzed malicious attachments</li>
+                <li>Documented sender spoofing techniques</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Traffic Analysis</h3>
+            <p><small>TOOL: WIRESHARK</small></p>
+            <ul>
+                <li>Live packet capture & filtering</li>
+                <li>Detected Nmap scanning activity</li>
+                <li>Generated detailed forensic reports</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+            <h3>SOC Analyst – DEPI</h3>
+            <span style="color: var(--primary); font-family: 'Fira Code';">2025 - 2026</span>
+        </div>
+        <ul>
+            <li>Real-time monitoring of security alerts.</li>
+            <li>Log investigation and incident escalation.</li>
+            <li>Adhering to SOC playbooks and reporting.</li>
+        </ul>
+    </div>
+    <div class="card" style="margin-top:20px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+            <h3>IT Infrastructure – ITGate</h3>
+            <span style="color: var(--primary); font-family: 'Fira Code';">2025</span>
+        </div>
+        <ul>
+            <li>Managed server availability and network health.</li>
+            <li>Hardware troubleshooting and system maintenance.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Connect With Me</h2>
+    <div class="contact-grid">
+        <a href="mailto:saifashuor2222@gmail.com" class="contact-item">
+            <i class="fas fa-envelope"></i>
+            Email
+        </a>
+        <a href="tel:01019185718" class="contact-item">
+            <i class="fas fa-phone"></i>
+            Phone
+        </a>
+        <a href="https://linkedin.com/in/saifashour" target="_blank" class="contact-item">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/saifashuor2222" target="_blank" class="contact-item">
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Saif Ashour | Secured Portfolio</p>
+    <p><small>Built with HTML, CSS, and a passion for Security</small></p>
+</footer>
+
+</body>
+</html>
